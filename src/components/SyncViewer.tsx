@@ -101,13 +101,14 @@ export default function SyncViewer({ caseId, panes, compact = false }: { caseId:
                 </motion.div>
               </AnimatePresence>
             </div>
-            {!compact ? (
-              <div className="mt-2">
-                <p className="mb-1 text-[11px] uppercase tracking-wide text-muted">Original legend from the exported figure</p>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.legend.src} width={p.legend.width} height={p.legend.height} alt={`Original title: ${p.model === "vmunet" ? "GT (green) vs VM-UNet (red)" : "ViT-B/16: GT green, prediction red"}`} className="h-6 w-auto max-w-full" />
-              </div>
-            ) : null}
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="inline-block h-0.5 w-4 rounded bg-[#22c55e]" /> dermatologist
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="inline-block h-0.5 w-4 rounded bg-[#ef4444]" /> {p.model === "vmunet" ? "VM-UNet" : "ViT"}
+              </span>
+            </p>
           </figure>
         ))}
       </div>

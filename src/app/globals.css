@@ -22,12 +22,37 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
+/* Dark theme: same tokens, re-valued. Screen only, so printing always uses the light palette. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-canvas: #0e1215;
+    --color-paper: #151b1f;
+    --color-ink: #e7ebe9;
+    --color-muted: #9ba5aa;
+    --color-rule: #2b3439;
+    --color-faint: #1d2529;
+    --color-mamba: #3fb3a8;
+    --color-mamba-ink: #6fd3c8;
+    --color-mamba-soft: #12302d;
+    --color-vit: #e8834a;
+    --color-vit-ink: #f4a26f;
+    --color-vit-soft: #36210f;
+    --color-stage: #080b0d;
+    --color-stage-line: #232d31;
+  }
+  :root[data-theme="dark"] .hero-grid {
+    opacity: 0.6;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-canvas);
     color: var(--color-ink);
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    transition: background-color 250ms ease, color 250ms ease;
   }
   body {
     font-family: var(--font-sans);

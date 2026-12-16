@@ -106,7 +106,7 @@ function Chart({
         {markers.map((mk) => (
           <g key={mk.label}>
             <line x1={x(mk.epoch)} x2={x(mk.epoch)} y1={M.t} y2={H - M.b} stroke={COL[mk.m]} strokeWidth={0.8} strokeDasharray={mk.hollow ? "1 3" : "3 2"} />
-            <circle cx={x(mk.epoch)} cy={y(mk.y)} r={4} fill={mk.hollow ? "white" : COL[mk.m]} stroke={COL[mk.m]} strokeWidth={1.5} />
+            <circle cx={x(mk.epoch)} cy={y(mk.y)} r={4} fill={mk.hollow ? "var(--color-paper)" : COL[mk.m]} stroke={COL[mk.m]} strokeWidth={1.5} />
           </g>
         ))}
         {cursor ? <line x1={x(cursor)} x2={x(cursor)} y1={M.t} y2={H - M.b} stroke="var(--color-ink)" strokeWidth={0.6} /> : null}

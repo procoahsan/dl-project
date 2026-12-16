@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, MonitorPlay, X } from "lucide-react";
 import { CHAPTERS } from "./ui";
 import { ScrollProgress } from "./motion";
+import ThemeToggle from "./ThemeToggle";
 
 function isTyping(el: EventTarget | null) {
   if (!(el instanceof HTMLElement)) return false;
@@ -116,6 +117,7 @@ export default function SiteNav() {
               </li>
             ))}
           </ol>
+          <ThemeToggle />
           {present === null ? (
             <button
               type="button"

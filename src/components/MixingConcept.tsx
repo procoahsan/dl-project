@@ -52,7 +52,7 @@ export default function MixingConcept() {
         </figcaption>
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-xs" role="img" aria-label="Conceptual animation: a selective scan visits every token once along four orders: rows, columns, and both reversed.">
           {rowMajor.map((k) => (
-            <rect key={k} x={cx(k) - C / 2 + 1} y={cy(k) - C / 2 + 1} width={C - 2} height={C - 2} fill="#ebe7dc" />
+            <rect key={k} x={cx(k) - C / 2 + 1} y={cy(k) - C / 2 + 1} width={C - 2} height={C - 2} fill="var(--color-faint)" />
           ))}
           {ORDERS.map((o, i) => (
             <motion.path
@@ -76,7 +76,7 @@ export default function MixingConcept() {
               role="radio"
               aria-checked={dir === i}
               onClick={() => setDir(i)}
-              className={`min-h-9 rounded border px-2 ${dir === i ? "border-mamba bg-mamba text-white" : "border-rule"}`}
+              className={`min-h-9 rounded border px-2 ${dir === i ? "border-mamba bg-mamba text-canvas" : "border-rule"}`}
             >
               {o.name}
             </button>
@@ -97,7 +97,7 @@ export default function MixingConcept() {
               y={cy(k) - C / 2 + 1}
               width={C - 2}
               height={C - 2}
-              fill={k === token ? "var(--color-vit)" : "#ebe7dc"}
+              fill={k === token ? "var(--color-vit)" : "var(--color-faint)"}
               onClick={() => setToken(k)}
               className="cursor-pointer"
             />

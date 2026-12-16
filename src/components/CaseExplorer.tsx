@@ -109,7 +109,7 @@ export default function CaseExplorer({
 
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
           Each panel is cropped from that model&apos;s own exported explanation figure, with matplotlib&apos;s original colours:{" "}
-          <span className="font-medium text-[#1f9d1f]">green</span> is the dermatologist&apos;s outline, <span className="font-medium text-[#d11]">red</span> is the
+          <span className="font-medium text-[#1f9d1f]">green</span> is the dermatologist&apos;s outline, <span className="font-medium text-[#e0302a]">red</span> is the
           model&apos;s outline at threshold 0.5. The archives hold composite PNGs, not separate mask layers, so there is no overlay wipe or layer toggle here.
           Dice values come from each run&apos;s <code className="font-mono text-xs">test_per_image_dice.csv</code>, joined by ISIC id.
           {show ? (

@@ -170,3 +170,17 @@ test("print layout hides controls and shows every chapter", async ({ page }, inf
   expect(await page.locator(".no-print").first().evaluate((n) => getComputedStyle(n).display)).toBe("none");
   if (info.project.name === "desktop-1440") await page.pdf({ path: "reports/print-summary.pdf", format: "A4", printBackground: false });
 });
+
+test("dark mode: follows the system, toggles, and is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe("rgb(14, 18, 21)");
+});

@@ -75,7 +75,7 @@ export default function Finding() {
                 ))}
               </dl>
               <div className="no-print mt-5 flex flex-wrap gap-3">
-                <a href="#cases" className="group inline-flex min-h-11 items-center gap-2 rounded bg-ink px-5 font-medium text-canvas transition-colors hover:bg-black">
+                <a href="#cases" className="group inline-flex min-h-11 items-center gap-2 rounded bg-ink px-5 font-medium text-canvas transition-colors hover:opacity-90">
                   <ArrowDown size={16} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" /> Explore a case
                 </a>
                 <a href="#results" className="inline-flex min-h-11 items-center gap-2 rounded border border-ink px-5 font-medium transition-colors hover:bg-ink hover:text-canvas">
