@@ -41,6 +41,7 @@ export default function Protocol() {
   return (
     <Section
       id="protocol"
+      inShort="To make the comparison fair, both models trained on the same photos, were tested on the same 778 photos, and stopped the same way. The charts show how each one learned over time."
       title="Same data, same rules, different starting points."
       lede="Both runs used the same images, the same split and the same stopping rule. The table separates what was shared from what was not."
     >

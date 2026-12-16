@@ -31,3 +31,7 @@ See `reports/data_audit.md`. The VM-UNet archive's fair comparison lists ViT epo
 - **Image licence**: ISIC's data page lists 2018 Task 1 as CC-0 (inferred from page layout) and also gives CC-BY-NC attribution text for the aggregate 2018 training data. The page credits both. Confirm before publishing.
 - Visual review was done from screenshots at all four sizes; no screen-reader or real-projector test was run.
 - Training times come from history `sec` sums; hardware is not recorded in the exports. Inference speed, memory and HD95 are omitted.
+
+## Update 2026-12-17: motion and plain-language pass
+
+Added scroll-triggered reveals, a word-by-word headline, count-up scores, growing bars, charts that draw in, a reading-progress bar, a "project in three steps" strip and an "In short" summary per chapter. Motion follows the reduced-motion setting and print shows everything. Re-run after the change: lint, typecheck, Vitest 20/20, production build, Playwright 32/32 at 390, 768, 1440 and 1366×768. No console errors in a manual scroll-through.

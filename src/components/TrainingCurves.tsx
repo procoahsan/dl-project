@@ -1,5 +1,7 @@
 "use client";
 
+import { Wipe } from "./motion";
+
 import { useState } from "react";
 import type { ModelKey } from "@/lib/schema";
 
@@ -55,6 +57,7 @@ function Chart({
   return (
     <figure>
       <figcaption className="mb-1 text-sm font-semibold">{title}</figcaption>
+      <Wipe>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full touch-pan-y"
@@ -108,6 +111,7 @@ function Chart({
         ))}
         {cursor ? <line x1={x(cursor)} x2={x(cursor)} y1={M.t} y2={H - M.b} stroke="var(--color-ink)" strokeWidth={0.6} /> : null}
       </svg>
+      </Wipe>
     </figure>
   );
 }

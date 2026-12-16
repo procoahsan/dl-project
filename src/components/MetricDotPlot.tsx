@@ -1,5 +1,7 @@
 "use client";
 
+import { Wipe } from "./motion";
+
 import { useState } from "react";
 import { useReducedMotion } from "motion/react";
 
@@ -29,6 +31,7 @@ export default function MetricDotPlot({ rows }: { rows: MetricRow[] }) {
           ))}
         </div>
       </div>
+      <Wipe>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={rows.map((r) => `${r.name}: VM-UNet ${r.vmunet.toFixed(2)}, ViT ${r.vit.toFixed(2)}`).join("; ")}>
         <g className="axis">
           {ticks.map((t) => (
@@ -67,6 +70,7 @@ export default function MetricDotPlot({ rows }: { rows: MetricRow[] }) {
           ViT − VM
         </text>
       </svg>
+      </Wipe>
     </figure>
   );
 }

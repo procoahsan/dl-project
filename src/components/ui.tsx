@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { MODEL } from "@/lib/data";
+import { InShort, Reveal } from "./motion";
 import type { Figure, ModelKey } from "@/lib/schema";
 
 export const CHAPTERS = [
@@ -17,6 +18,7 @@ export function Section({
   kicker,
   title,
   lede,
+  inShort,
   children,
   className = "",
 }: {
@@ -24,24 +26,35 @@ export function Section({
   kicker?: string;
   title: ReactNode;
   lede?: ReactNode;
+  inShort?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   const ch = CHAPTERS.find((c) => c.id === id)!;
   return (
-    <section id={id} data-chapter={id} aria-labelledby={`${id}-title`} className={`border-t border-rule py-16 sm:py-24 ${className}`}>
+    <section id={id} data-chapter={id} aria-labelledby={`${id}-title`} className={`relative border-t border-rule py-16 sm:py-24 ${className}`}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-          <a href={`#${id}`} className="hover:text-ink" aria-label={`Link to section ${ch.n} ${ch.title}`}>
-            {ch.n}
-          </a>{" "}
-          · {kicker ?? ch.title}
-        </p>
-        <h2 id={`${id}-title`} className="max-w-3xl text-3xl leading-tight sm:text-[2.6rem]">
-          {title}
-        </h2>
-        {lede ? <div className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lede}</div> : null}
-        <div className="mt-10">{children}</div>
+        <Reveal>
+          <div className="flex items-baseline gap-4">
+            <span aria-hidden="true" className="font-serif text-5xl leading-none text-rule sm:text-7xl">
+              {ch.n}
+            </span>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+              <a href={`#${id}`} className="hover:text-ink" aria-label={`Link to section ${ch.n} ${ch.title}`}>
+                Chapter {ch.n}
+              </a>{" "}
+              · {kicker ?? ch.title}
+            </p>
+          </div>
+          <h2 id={`${id}-title`} className="mt-4 max-w-3xl text-3xl leading-tight sm:text-[2.6rem]">
+            {title}
+          </h2>
+          {lede ? <div className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lede}</div> : null}
+        </Reveal>
+        {inShort ? <InShort>{inShort}</InShort> : null}
+        <Reveal delay={0.15} y={24}>
+          <div className="mt-10">{children}</div>
+        </Reveal>
       </div>
     </section>
   );

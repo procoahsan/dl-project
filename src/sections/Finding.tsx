@@ -1,7 +1,9 @@
-import { ArrowDown, BarChart3 } from "lucide-react";
+import { ArrowDown, ArrowRight, BarChart3 } from "lucide-react";
 import { exhibit, figure } from "@/lib/data";
-import { ModelName, Term } from "@/components/ui";
+import { Img, ModelName, Term } from "@/components/ui";
 import SyncViewer from "@/components/SyncViewer";
+import { CountUp, GrowBar, Reveal, WordReveal } from "@/components/motion";
+import type { ModelKey } from "@/lib/schema";
 
 export function headline() {
   const { vmunet, vit } = exhibit.runs;
@@ -11,78 +13,191 @@ export function headline() {
   return `${better} scored higher on overlap. ${smaller} used ${fewer}% fewer parameters.`;
 }
 
+const COLOR: Record<ModelKey, string> = { vmunet: "var(--color-mamba)", vit: "var(--color-vit)" };
+const INK: Record<ModelKey, string> = { vmunet: "var(--color-mamba-ink)", vit: "var(--color-vit-ink)" };
+
+function CompareRow({ label, hint, unit, values }: { label: string; hint: string; unit: "%" | "M"; values: Record<ModelKey, number> }) {
+  const scale = unit === "%" ? 100 : Math.max(values.vmunet, values.vit);
+  return (
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="text-sm font-semibold">{label}</p>
+        <p className="text-xs text-muted">{hint}</p>
+      </div>
+      <div className="mt-2 space-y-1.5">
+        {(["vmunet", "vit"] as const).map((m) => (
+          <div key={m} className="grid grid-cols-[4.6rem_1fr_4.6rem] items-center gap-2 text-sm">
+            <ModelName m={m} short />
+            <div className="h-3 overflow-hidden rounded-sm bg-faint">
+              <GrowBar pct={(values[m] / scale) * 100} color={COLOR[m]} />
+            </div>
+            <span className="tnum text-right font-medium" style={{ color: INK[m] }}>
+              {values[m].toFixed(unit === "%" ? 2 : 1)}
+              {unit === "%" ? "%" : " M"}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Finding() {
   const { vmunet, vit } = exhibit.runs;
   const c = exhibit.cases.find((k) => k.id === "ISIC_0014347") ?? exhibit.cases[0]!;
-  const dice = new Map(exhibit.perImage.map((r) => [r.id, r]));
-  const row = dice.get(c.id)!;
+  const row = exhibit.perImage.find((r) => r.id === c.id)!;
+
   return (
-    <section id="finding" data-chapter="finding" aria-labelledby="finding-title" className="pb-16 pt-10 sm:pb-24 sm:pt-16">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Mamba vs ViT · Skin lesion segmentation on ISIC 2018</p>
-        <p className="mt-6 max-w-3xl text-lg text-muted">Which model traces the lesion more accurately, and how much computation does it take?</p>
-        <h1 id="finding-title" className="mt-3 max-w-4xl text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
-          {headline()}
-        </h1>
+    <section id="finding" data-chapter="finding" aria-labelledby="finding-title" className="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-14">
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-x-0 top-0 h-[40rem]" />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal y={8}>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Mamba vs ViT · Skin lesion segmentation on ISIC 2018</p>
+          <p className="mt-5 max-w-3xl text-lg text-muted">Which model traces the lesion more accurately, and how much computation does it take?</p>
+        </Reveal>
+        <WordReveal id="finding-title" text={headline()} className="mt-3 max-w-4xl text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]" />
 
         <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
           <div className="lg:col-start-1 lg:row-start-1">
-            <dl className="grid grid-cols-2 gap-6 border-y border-rule py-5">
-              {(["vmunet", "vit"] as const).map((m) => (
-                <div key={m}>
-                  <dt>
-                    <ModelName m={m} />
-                  </dt>
-                  <dd className="tnum mt-1 font-serif text-5xl sm:text-6xl" style={{ color: m === "vmunet" ? "var(--color-mamba-ink)" : "var(--color-vit-ink)" }}>
-                    {exhibit.runs[m].metrics.DSC.toFixed(2)}
-                    <span className="text-2xl">%</span>
-                  </dd>
-                  <dd className="mt-1 text-sm text-muted">
-                    global Dice · {exhibit.runs[m].paramsM.toFixed(2)} M parameters
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="no-print mt-5 flex flex-wrap gap-3">
-              <a href="#cases" className="inline-flex min-h-11 items-center gap-2 rounded bg-ink px-5 font-medium text-canvas hover:bg-black">
-                <ArrowDown size={16} aria-hidden="true" /> Explore a case
-              </a>
-              <a href="#results" className="inline-flex min-h-11 items-center gap-2 rounded border border-ink px-5 font-medium hover:bg-ink hover:text-canvas">
-                <BarChart3 size={16} aria-hidden="true" /> See the evidence
-              </a>
-            </div>
+            <Reveal delay={0.3}>
+              <dl className="grid grid-cols-2 gap-6 border-y border-rule py-5">
+                {(["vmunet", "vit"] as const).map((m) => (
+                  <div key={m}>
+                    <dt>
+                      <ModelName m={m} />
+                    </dt>
+                    <dd className="mt-1 font-serif text-5xl sm:text-6xl" style={{ color: INK[m] }}>
+                      <CountUp value={exhibit.runs[m].metrics.DSC} />
+                      <span className="text-2xl">%</span>
+                    </dd>
+                    <dd className="mt-1 text-sm text-muted">global Dice · {exhibit.runs[m].paramsM.toFixed(2)} M parameters</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="no-print mt-5 flex flex-wrap gap-3">
+                <a href="#cases" className="group inline-flex min-h-11 items-center gap-2 rounded bg-ink px-5 font-medium text-canvas transition-colors hover:bg-black">
+                  <ArrowDown size={16} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" /> Explore a case
+                </a>
+                <a href="#results" className="inline-flex min-h-11 items-center gap-2 rounded border border-ink px-5 font-medium transition-colors hover:bg-ink hover:text-canvas">
+                  <BarChart3 size={16} aria-hidden="true" /> See the evidence
+                </a>
+              </div>
+            </Reveal>
           </div>
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <p className="mb-3 text-sm text-muted">
-              Same test image, both saved predictions: <span className="font-mono text-ink">{c.id}</span>. Green = dermatologist, red = model.
-            </p>
-            <SyncViewer
-              caseId={c.id}
-              compact
-              panes={[
-                { model: "vmunet", panel: figure(c.vmunet.panel), legend: figure(c.vmunet.legend), dice: row.vmunet },
-                { model: "vit", panel: figure(c.vit.panel), legend: figure(c.vit.legend), dice: row.vit },
-              ]}
-            />
-          </div>
-          <div className="lg:col-start-1 lg:row-start-2">
-            <p className="max-w-xl leading-relaxed">
-              <Term def="drawing a boundary around the lesion, pixel by pixel">Segmentation</Term> is the task. The score is{" "}
-              <Term def="twice the area where the model and the dermatologist agree, divided by both areas added together; 100% means identical outlines">Dice</Term>,
-              pooled over all {exhibit.split.test} test images. <ModelName m="vmunet" /> is a{" "}
-              <Term def="a network that mixes information by scanning the image as sequences with a selective state-space model">Mamba</Term>-based U-Net;{" "}
-              <ModelName m="vit" /> uses a{" "}
-              <Term def="a Vision Transformer that cuts the image into 16×16 patches and lets every patch attend to every other">ViT-B/16</Term> encoder.
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              Global Dice gap {(vit.metrics.DSC - vmunet.metrics.DSC).toFixed(2)} points; parameters {vmunet.paramsM.toFixed(2)} M vs {vit.paramsM.toFixed(2)} M. Every
-              image on this page is a saved prediction exported by the training notebooks. There is no login, no upload and no live or simulated inference.
-            </p>
 
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Reveal delay={0.4}>
+              <p className="mb-3 text-sm text-muted">
+                Same test image, both saved predictions: <span className="font-mono text-ink">{c.id}</span>. Green = dermatologist, red = model.
+              </p>
+              <SyncViewer
+                caseId={c.id}
+                compact
+                panes={[
+                  { model: "vmunet", panel: figure(c.vmunet.panel), legend: figure(c.vmunet.legend), dice: row.vmunet },
+                  { model: "vit", panel: figure(c.vit.panel), legend: figure(c.vit.legend), dice: row.vit },
+                ]}
+              />
+            </Reveal>
+          </div>
+
+          <div className="lg:col-start-1 lg:row-start-2">
+            <Reveal delay={0.5}>
+              <div className="space-y-5 rounded-md border border-rule bg-paper p-5">
+                <CompareRow label="Accuracy" hint="global Dice, bar = 0 to 100%" unit="%" values={{ vmunet: vmunet.metrics.DSC, vit: vit.metrics.DSC }} />
+                <CompareRow label="Size" hint="parameters, millions" unit="M" values={{ vmunet: vmunet.paramsM, vit: vit.paramsM }} />
+                <p className="text-sm text-muted">
+                  Accuracy differs by {(vit.metrics.DSC - vmunet.metrics.DSC).toFixed(2)} points. Size differs by {(vit.paramsM / vmunet.paramsM).toFixed(1)}×. That trade-off is the
+                  story of this page.
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
-        <p className="mt-10 border-l-2 border-vit pl-3 text-sm font-semibold">Research demonstration only. No clinical use.</p>
+
+        <div className="mt-16">
+          <Reveal>
+            <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-muted">The project in three steps</h2>
+          </Reveal>
+          <ol className="mt-5 grid gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+            <Step n={1} title="Start with a photo of a skin spot" delay={0}>
+              <Img f={figure(c.input)} alt={`Dermoscopy photo ${c.id}`} className="aspect-square w-full rounded-sm object-cover" />
+              <p className="mt-3 text-sm text-muted">One of {exhibit.split.test} held-out test photos from the ISIC 2018 challenge.</p>
+            </Step>
+            <Arrow />
+            <Step n={2} title="Each model draws an outline" delay={0.12}>
+              <Img f={figure(c.vit.panel)} alt={`${c.id}: ViT outline in red, dermatologist outline in green`} className="aspect-square w-full rounded-sm object-cover" />
+              <p className="mt-3 text-sm text-muted">
+                <Term def="marking which pixels belong to the lesion">Segmentation</Term>. Red: the model. Green: a dermatologist.
+              </p>
+            </Step>
+            <Arrow />
+            <Step n={3} title="Score how well they overlap" delay={0.24}>
+              <div className="grid aspect-square w-full place-items-center rounded-sm bg-faint">
+                <div className="text-center">
+                  <p className="font-serif text-6xl" style={{ color: INK.vit }}>
+                    <CountUp value={row.vit} />
+                    <span className="text-2xl">%</span>
+                  </p>
+                  <p className="mt-1 text-sm text-muted">ViT on this photo</p>
+                  <p className="mt-3 text-sm font-medium" style={{ color: INK.vmunet }}>
+                    VM-UNet: {row.vmunet.toFixed(2)}%
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3 text-sm text-muted">
+                <Term def="shared area counted twice, divided by both areas; 100% means identical outlines">Dice</Term>, repeated for all {exhibit.split.test} photos.
+              </p>
+            </Step>
+          </ol>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <Reveal>
+              <div className="h-full rounded-md border-l-4 p-4" style={{ borderColor: COLOR.vmunet, background: "var(--color-mamba-soft)" }}>
+                <p className="font-semibold" style={{ color: INK.vmunet }}>● VM-UNet: the Mamba model</p>
+                <p className="mt-1 text-sm">
+                  Reads the image like a sentence, scanning rows and columns in four directions with a{" "}
+                  <Term def="a sequence layer that keeps a running summary as it moves">state-space</Term> layer. {vmunet.paramsM.toFixed(1)} M parameters.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="h-full rounded-md border-l-4 p-4" style={{ borderColor: COLOR.vit, background: "var(--color-vit-soft)" }}>
+                <p className="font-semibold" style={{ color: INK.vit }}>■ ViT-B/16: the Transformer model</p>
+                <p className="mt-1 text-sm">
+                  Cuts the image into 16×16 patches and lets every patch compare itself with every other using{" "}
+                  <Term def="a layer that weighs how relevant each patch is to each other patch">attention</Term>. {vit.paramsM.toFixed(1)} M parameters.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        <p className="mt-10 border-l-2 border-vit pl-3 text-sm font-semibold">
+          Research demonstration only. No clinical use. Every image is a saved prediction from the training notebooks; there is no upload and no live inference.
+        </p>
       </div>
     </section>
+  );
+}
+
+function Step({ n, title, delay, children }: { n: number; title: string; delay: number; children: React.ReactNode }) {
+  return (
+    <li className="list-none">
+      <Reveal delay={delay} className="h-full">
+        <div className="flex h-full flex-col rounded-md border border-rule bg-paper p-4 transition-shadow hover:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.25)]">
+          <span className="font-mono text-xs text-muted">Step {n}</span>
+          <p className="mb-3 mt-1 font-semibold">{title}</p>
+          {children}
+        </div>
+      </Reveal>
+    </li>
+  );
+}
+
+function Arrow() {
+  return (
+    <li aria-hidden="true" className="hidden list-none items-center justify-center text-muted md:flex">
+      <ArrowRight size={22} />
+    </li>
   );
 }

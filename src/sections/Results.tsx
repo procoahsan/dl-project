@@ -5,6 +5,7 @@ import { ModelName, Note, Section, SourceTag, Term } from "@/components/ui";
 import MetricDotPlot from "@/components/MetricDotPlot";
 import PairScatter from "@/components/PairScatter";
 import PrintButton from "@/components/PrintButton";
+import { GrowBar } from "@/components/motion";
 
 function CostBars({ title, unit, a, b, note }: { title: string; unit: string; a: number; b: number; note: string }) {
   const max = Math.max(a, b);
@@ -20,7 +21,7 @@ function CostBars({ title, unit, a, b, note }: { title: string; unit: string; a:
         <div key={m} className="mb-3 grid grid-cols-[6.5rem_1fr] items-center gap-3 text-sm">
           <ModelName m={m} short />
           <div className="flex h-7 items-center border-l border-ink">
-            <div className="h-full" style={{ width: `${(v / max) * 78}%`, background: m === "vmunet" ? "var(--color-mamba)" : "var(--color-vit)" }} />
+            <GrowBar pct={(v / max) * 78} color={m === "vmunet" ? "var(--color-mamba)" : "var(--color-vit)"} />
             <span className="tnum whitespace-nowrap pl-2 text-sm">
               {v.toFixed(2)} {unit}
             </span>
@@ -56,6 +57,7 @@ export default function Results() {
   return (
     <Section
       id="results"
+      inShort="ViT wins on accuracy by about one point, and the test below shows that this small gap is real, not luck. VM-UNet wins on size and compute, using about a third of the parameters."
       title={
         <>
           ViT is ahead by {p.meanDiff.toFixed(1)} Dice points per image on average, winning {p.vitBetter} images to {p.vmunetBetter}.

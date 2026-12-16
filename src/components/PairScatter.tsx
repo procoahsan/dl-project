@@ -1,5 +1,7 @@
 "use client";
 
+import { Wipe } from "./motion";
+
 import { useMemo, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import type { PerImage } from "@/lib/schema";
@@ -45,6 +47,7 @@ export default function PairScatter({ rows, highlight }: { rows: PerImage[]; hig
           ))}
         </div>
       </div>
+      <Wipe>
       <svg
         viewBox={`0 0 ${S} ${S}`}
         className="h-auto w-full max-w-[34rem] cursor-crosshair"
@@ -100,6 +103,7 @@ export default function PairScatter({ rows, highlight }: { rows: PerImage[]; hig
           return <circle key={`h-${id}`} cx={x(r.vmunet)} cy={y(r.vit)} r={id === sel ? 7 : 5} fill="none" stroke="var(--color-ink)" strokeWidth={id === sel ? 2 : 1.2} />;
         })}
       </svg>
+      </Wipe>
       {hidden ? <p className="text-xs text-muted">{hidden} images with a score below {lo}% are hidden in the zoomed view.</p> : null}
       <div className="no-print mt-3 flex flex-wrap items-end gap-3 text-sm">
         <label className="flex flex-col gap-1">

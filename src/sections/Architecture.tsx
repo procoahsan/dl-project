@@ -34,6 +34,7 @@ export default function Architecture() {
   return (
     <Section
       id="architecture"
+      inShort="Both models shrink the image to find the lesion, then grow it back to draw a full-size outline. The difference is the middle: VM-UNet scans the image in four directions, while ViT lets every patch look at every other patch. Press Play to watch data flow through each one."
       title="Two ways to let distant pixels talk."
       lede={
         <>

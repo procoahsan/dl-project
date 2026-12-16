@@ -7,7 +7,7 @@ export default function Conclusion() {
   const p = exhibit.paired;
   const d = exhibit.derived;
   return (
-    <Section id="conclusion" title="Accuracy versus cost, honestly bounded.">
+    <Section id="conclusion" title="Accuracy versus cost, honestly bounded." inShort="If you want the best outline, ViT is slightly better. If you want a smaller, cheaper model, VM-UNet gets very close with far fewer parameters.">
       <div className="grid gap-12 lg:grid-cols-2">
         <div className="space-y-4 text-lg leading-relaxed">
           <p>

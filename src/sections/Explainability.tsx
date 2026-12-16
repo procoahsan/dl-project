@@ -17,6 +17,7 @@ export default function Explainability() {
   return (
     <Section
       id="explainability"
+      inShort={`These heat maps show which parts of the photo each model relied on. Warm colours mean “this area mattered”. Both models put ${(Math.min(x.summary.vmunet.methods.SHAP.lesionEnergy, x.summary.vit.methods.SHAP.lesionEnergy) / x.summary.vit.chanceLesionEnergy).toFixed(1)}–${(Math.max(x.summary.vmunet.methods.SHAP.lesionEnergy, x.summary.vit.methods.SHAP.lesionEnergy) / x.summary.vit.chanceLesionEnergy).toFixed(1)}× more importance on the lesion than chance would, so they are looking at the right place.`}
       title="Which pixels did each model rely on?"
       lede={
         <>

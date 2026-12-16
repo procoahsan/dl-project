@@ -18,6 +18,7 @@ export default function Cases() {
   return (
     <Section
       id="cases"
+      inShort="Pick a photo and compare the two outlines side by side. Zoom and drag work on both pictures at once. The table below has the score of every test photo, so you can find where each model did well or badly."
       title="Look at the outlines before the averages."
       lede={
         <>

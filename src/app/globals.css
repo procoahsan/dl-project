@@ -105,6 +105,12 @@ html[data-present] [data-chapter][data-active] {
     display: block !important;
     break-inside: auto;
   }
+  .reveal,
+  .reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
   .print-break {
     break-before: page;
   }
@@ -123,4 +129,18 @@ html[data-present] [data-chapter][data-active] {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Faint measurement grid behind the hero, fading out downwards. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-rule) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-rule) 55%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+@media print {
+  .hero-grid {
+    display: none;
+  }
 }

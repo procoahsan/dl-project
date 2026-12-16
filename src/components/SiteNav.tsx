@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, MonitorPlay, X } from "lucide-react";
 import { CHAPTERS } from "./ui";
+import { ScrollProgress } from "./motion";
 
 function isTyping(el: EventTarget | null) {
   if (!(el instanceof HTMLElement)) return false;
@@ -91,6 +92,7 @@ export default function SiteNav() {
   return (
     <>
       <nav aria-label="Sections" className="sticky top-0 z-40 border-b border-rule bg-canvas/95 backdrop-blur-[2px]">
+        <ScrollProgress />
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-5 sm:px-8">
           <a href="#finding" className="shrink-0 font-serif text-lg font-semibold" onClick={() => present !== null && setPresent(0)}>
             Mamba <span className="text-muted">vs</span> ViT

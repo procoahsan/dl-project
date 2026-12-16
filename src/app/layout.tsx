@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import { MotionRoot } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "Mamba vs ViT · Skin lesion segmentation on ISIC 2018",
@@ -16,7 +17,9 @@ export const viewport: Viewport = { themeColor: "#f6f4ee", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <MotionRoot>{children}</MotionRoot>
+      </body>
     </html>
   );
 }
