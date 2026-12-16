@@ -1,0 +1,10 @@
+inputs
+.venv
+.cache
+importer/tests
+reports/screenshots
+test-results
+playwright-report
+*.pth
+*.zip
+*.ipynb

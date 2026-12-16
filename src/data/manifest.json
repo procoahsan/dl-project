@@ -1,0 +1,528 @@
+{
+ "schemaVersion": "1.0.0",
+ "generator": {
+  "script": "importer/import_data.py",
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0"
+ },
+ "inputs": {
+  "vmunet_zip": {
+   "file": "DL_Project/vmunet_isic18_fair_results.zip",
+   "bytes": 3229437,
+   "sha256": "1fa8bdfb08b30129eeccef07e2e021bdb54815ccb905e8b3687aa2fcedb271e5"
+  },
+  "vit_zip": {
+   "file": "DL_Project/vit_isic18_results.zip",
+   "bytes": 4132245,
+   "sha256": "b5ce346d879ad5366c7f855d3a22c30303482f7a7efc04ee875cdba94a86695a"
+  },
+  "vmunet_notebook": {
+   "file": "DL_Project/mamba-dl.ipynb",
+   "bytes": 5132269,
+   "sha256": "a15a3dbc5279754fcb1ef95202cb3c72ebe64c1b8f9cf2ee91ec334be2c655a9"
+  },
+  "vit_notebook": {
+   "file": "DL_Project/vit-2-0.ipynb",
+   "bytes": 8444885,
+   "sha256": "af075b081abd9b7b7542f008fd1c24c77487bcec77c0584e3d9a6e669d27db77"
+  },
+  "vmunet_paper": {
+   "file": "DL_Project/VMUnet.pdf",
+   "bytes": 25212033,
+   "sha256": "03ece6cd54319511de36dd1cf4034864bae58057b08c1aad69ba1f776924a8bf"
+  },
+  "vit_paper": {
+   "file": "DL_Project/UNETR_Hatamizadeh_2022.pdf",
+   "bytes": 1086325,
+   "sha256": "676573f5b9e5a21ff94b6fa13e76535dd31793886423fce85232541279c8b3c2"
+  }
+ },
+ "archiveMembersUsed": {
+  "vmunet": {
+   "config.json": "a84d00f84b97394b042962d4e5849c95c0b969829005799f4caadb06da8b8af4",
+   "split.csv": "88cfbcafcc6e9230923e4bc4d6cfb639d921bdcf60ebbd75370247386e02ef02",
+   "history.csv": "163370ff48eec00296ca9422ebecc4ddc3004bd76939eecf331817e32a633663",
+   "test_metrics.json": "955036e2cd4b8bac6f43845e3fc4d534466e76b9ccf55ddfd55f8872744e7f03",
+   "test_per_image_dice.csv": "3496015a7b1a42d70f513ea1d8f2fb4f2b45233fa3348a4fc0bad90871e760f6",
+   "test_results.csv": "b28cc9744376ed705b3bc976c508961babf4592df1f5b3eb9cf4881b5a1ca2d9",
+   "xai/xai_rows.csv": "bed009f994843706a8320eb62b03920352a53b334f04631fac69061674c9811f",
+   "xai/deletion_curves.png": "158fcc39ccae487f2dab279c70805733265d6f2e645241c65a676687ea118e34",
+   "figures/qualitative_test.png": "2f6125e621047b0c2f6fb7c580f64b81a349abb60d5a388d36115f4f4927e737",
+   "figures/samples.png": "311b4e0cede40462b9cb3f2d919574cd97d4e4df317993edfdd3b5972ee2287b",
+   "xai/explain_ISIC_0013828.png": "77e6a87e31ebba38a795c8e2dbe7c57bcbc5b4c68595e4249d3800cd010c048a",
+   "xai/explain_ISIC_0014238.png": "18304a1ff49d9faeaf9186940f3c796f597293a35f3f2d33e7ccd349a191694d",
+   "xai/explain_ISIC_0014347.png": "b551c70cbb7fbcb83bd1c7f2bd5aad72a7f14edd44edc1ea08f374b256f24e24"
+  },
+  "vit": {
+   "config.json": "a28ba7bc190d3485f061f2e3806bdfd55c6ba2ef54c92c824380c756f890a926",
+   "split.csv": "88cfbcafcc6e9230923e4bc4d6cfb639d921bdcf60ebbd75370247386e02ef02",
+   "history.csv": "838b46eaf3942a2015b550b227a7fe10c5a88555a91588db5e75a64ca406528e",
+   "test_metrics.json": "a5997cdaf14228799a3a91857a8e6cbcd7087ab2481e2183f418d59a1b55ecd7",
+   "test_per_image_dice.csv": "f48b0a2b43545d1d7fff67b1d4ada121a8b505d019af83f14fe01deb74fa5bad",
+   "xai/xai_rows.csv": "197c643d478f15fcf875a557413a0c6a5ae3264d8f66ad6bf0389b685939dbfb",
+   "xai/internal_maps_per_image.csv": "bdd69f39a4f1074657d4867e94e958aad19b78221c52737f593d9b2cda80f257",
+   "xai/internal_maps.png": "f826d4525ca6c1b913df7f5bd2b171ca7c61ad5d0e72dba4d996648fa371794f",
+   "figures/qualitative_test.png": "823802b5110b8ce2748290a022c87b8438adbfe19a5af951b3f6417b1b59c0cf",
+   "xai/explain_ISIC_0013828.png": "8b83e8adff55fb2e7219ecd461506b907aede09cc883834edb2fc6ef563deacd",
+   "xai/explain_ISIC_0014238.png": "082767378276e549eb823ea135c3fc60665f6184107485ed91d2e714a454ba0b",
+   "xai/explain_ISIC_0014347.png": "0f68e78e270dee974d6af19bd3c0ed5168b2a121e28e45549f409ce15570c342"
+  }
+ },
+ "archiveMembersExcluded": {
+  "vmunet": {
+   "fair_comparison_accuracy.csv": "cross-model summary table; embeds ViT epoch 211 / 261 epochs",
+   "fair_comparison_efficiency.csv": "cross-model summary table (embeds other run's history)",
+   "fair_paired_test.json": "cross-model comparison computed against an older counterpart run (ViT epoch 211)",
+   "figures/fair_vmunet_vs_vit_curves.png": "old comparative figure with embedded counterpart history",
+   "figures/training_curves.png": "redrawn from history.csv instead",
+   "xai/demo_ISIC_0014347.png": "byte-identical duplicate of xai/explain_ISIC_0014347.png",
+   "xai/region_coverage.csv": "cross-model table; recomputed from own xai_rows.csv",
+   "xai/xai_paired_tests.csv": "cross-model tests against older counterpart XAI rows",
+   "xai/xai_summary_vmunet.csv": "recomputed from own xai_rows.csv",
+   "xai/xai_summary_vmunet_vs_vit.csv": "cross-model summary embedding the other model's older XAI rows",
+   "xai/xai_vmunet_vs_vit.png": "old comparative figure embedding the other model's older XAI rows"
+  },
+  "vit": {
+   "comparison_accuracy.csv": "cross-model summary table; embeds the earlier test-selected VM-UNet run",
+   "comparison_efficiency.csv": "cross-model summary table (timing columns unverified)",
+   "comparison_speed.csv": "inference speed and memory not verifiable from these archives; omitted by policy",
+   "figures/samples.png": "not needed by the exhibit",
+   "figures/vit_vs_mamba_curves.png": "old comparative figure with embedded counterpart history",
+   "paired_test.json": "cross-model comparison computed against an older counterpart run",
+   "xai/internal_maps_summary.csv": "recomputed from internal_maps_per_image.csv",
+   "xai/region_coverage.csv": "cross-model table; recomputed from own xai_rows.csv",
+   "xai/xai_paired_tests.csv": "cross-model tests against older counterpart XAI rows",
+   "xai/xai_summary.csv": "summary embeds the other model's older XAI rows; recomputed from own xai_rows.csv"
+  }
+ },
+ "checkpoints": {
+  "found": [
+   {
+    "model": "vmunet",
+    "kind": "best",
+    "file": "DL_Project/mamba_best.pth",
+    "bytes": 109797415,
+    "sha256": "723aed94ee3e3d2325d263a6b8922145cadaf031f80c1e328f9c89412d39cb0e",
+    "format": "torch zip",
+    "pickle_globals": [
+     "collections.OrderedDict",
+     "torch.FloatStorage",
+     "torch._utils._rebuild_tensor_v2"
+    ]
+   },
+   {
+    "model": "vmunet",
+    "kind": "last",
+    "file": "DL_Project/mamba_last.pth",
+    "bytes": 329437642,
+    "sha256": "bbd69cf7fd201ede90b6eebdd34f4b427de069bcaa446e762496be980768a195",
+    "format": "torch zip",
+    "pickle_globals": [
+     "_codecs.encode",
+     "collections.OrderedDict",
+     "numpy._core.multiarray._reconstruct",
+     "numpy.dtype",
+     "numpy.ndarray",
+     "torch.ByteStorage",
+     "torch.FloatStorage",
+     "torch._utils._rebuild_tensor_v2"
+    ]
+   },
+   {
+    "model": "vit",
+    "kind": "best",
+    "file": "DL_Project/vit_best.pth",
+    "bytes": 350855902,
+    "sha256": "fdb3ad2815c925a946e51c2a03185ef39d7f56517c772a94e5501cc3f8e574dc",
+    "format": "torch zip",
+    "pickle_globals": [
+     "collections.OrderedDict",
+     "torch.FloatStorage",
+     "torch._utils._rebuild_tensor_v2"
+    ]
+   },
+   {
+    "model": "vit",
+    "kind": "last",
+    "file": "DL_Project/vit_last.pth",
+    "bytes": 1052640294,
+    "sha256": "982887fea771ba511035d7a75f7ee7f5a84ed644f1ca121735aef884cdb806b4",
+    "format": "torch zip",
+    "pickle_globals": [
+     "_codecs.encode",
+     "collections.OrderedDict",
+     "numpy._core.multiarray._reconstruct",
+     "numpy.dtype",
+     "numpy.ndarray",
+     "torch.ByteStorage",
+     "torch.FloatStorage",
+     "torch._utils._rebuild_tensor_v2"
+    ]
+   }
+  ],
+  "used": false,
+  "note": "Weights were hashed and their pickle globals listed without unpickling. They are not used: source ISIC images are not among the inputs, so no layer export was run."
+ },
+ "provenance": [
+  {
+   "quantity": "Global Dice, mIoU, accuracy, specificity, sensitivity",
+   "source": "<archive>:test_metrics.json test.*",
+   "calculation": "Pooled confusion matrix over all test pixels at threshold 0.5 (metrics_from_counts in both notebooks). mIoU = TP/(TP+FP+FN), i.e. foreground IoU; checked IoU = D/(2-D)."
+  },
+  {
+   "quantity": "Best epoch",
+   "source": "<archive>:test_metrics.json best_epoch",
+   "calculation": "Verified equal to the first argmin of history.csv val_loss."
+  },
+  {
+   "quantity": "Epochs trained",
+   "source": "<archive>:history.csv",
+   "calculation": "Number of rows."
+  },
+  {
+   "quantity": "Training duration",
+   "source": "<archive>:history.csv sec",
+   "calculation": "Sum of sec / 3600. Hardware: notebooks target 2 x T4 on Kaggle (multi_gpu true); the exports do not record the device, so treat as approximate."
+  },
+  {
+   "quantity": "Parameters (M)",
+   "source": "VM-UNet: vmunet_isic18_fair_results.zip:test_results.csv row 'VM-UNet fair run' #Params(M); ViT: vit_isic18_results.zip:test_metrics.json params_M",
+   "calculation": "sum(p.numel()) / 1e6 as printed by each notebook."
+  },
+  {
+   "quantity": "Reported FLOPs (G) at 256 px",
+   "source": "VM-UNet: mamba-dl.ipynb efficiency table constant 13.54; ViT: vit-2-0.ipynb efficiency table constant 52.84",
+   "calculation": "Constants typed into the notebooks, not recomputed here. Notebook comment: '2 x MACs + selective scan'. Not a latency measure."
+  },
+  {
+   "quantity": "Paired mean Dice difference, CI, p",
+   "source": "both archives: test_per_image_dice.csv, joined by ISIC id",
+   "calculation": "diff = ViT - VM-UNet for the 778 sorted test ids; scipy.stats.wilcoxon(diff) two-sided; bootstrap: for k in 0..4999 numpy.random.default_rng(k).choice(diff, 778).mean(); percentiles 2.5 / 97.5."
+  },
+  {
+   "quantity": "Parameter and FLOP reductions",
+   "source": "values above",
+   "calculation": "1 - VM-UNet / ViT, in percent."
+  },
+  {
+   "quantity": "XAI summaries",
+   "source": "<archive>:xai/xai_rows.csv (own model rows only)",
+   "calculation": "Means over the 20 rows; Dice in the rows verified equal to the per-image CSV."
+  },
+  {
+   "quantity": "ViT internal-map summaries",
+   "source": "vit archive xai/internal_maps_per_image.csv",
+   "calculation": "Means per layer over the 20 ids."
+  }
+ ],
+ "figures": [
+  {
+   "id": "vmunet-ISIC_0013828-explain",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "77e6a87e31ebba38a795c8e2dbe7c57bcbc5b4c68595e4249d3800cd010c048a",
+   "sha256": "5db5c1441d2f70fcebff4c6d25d7a6af1d507911315a78abc2038a2e0776077e",
+   "width": 2160,
+   "height": 396
+  },
+  {
+   "id": "vmunet-ISIC_0013828-panel",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "77e6a87e31ebba38a795c8e2dbe7c57bcbc5b4c68595e4249d3800cd010c048a",
+   "sha256": "3d9bd28bf2af2453b22a928661a2eecfe5190b36c9a7af0f6b6f6edd07d96ba4",
+   "width": 312,
+   "height": 312,
+   "crop": [
+    378,
+    42,
+    690,
+    354
+   ]
+  },
+  {
+   "id": "vmunet-ISIC_0013828-legend",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "77e6a87e31ebba38a795c8e2dbe7c57bcbc5b4c68595e4249d3800cd010c048a",
+   "sha256": "9373b0fb2f0a90b84eed8919f8a3bd733ee4ecba64f7692c4880ce2fdbeabebe",
+   "width": 312,
+   "height": 42,
+   "crop": [
+    378,
+    0,
+    690,
+    42
+   ]
+  },
+  {
+   "id": "input-ISIC_0013828",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "77e6a87e31ebba38a795c8e2dbe7c57bcbc5b4c68595e4249d3800cd010c048a",
+   "sha256": "fb871f92bcbe149d91fe1ccfeab02b9c22db8aa9160c99ac6ca2191c119c435e",
+   "width": 312,
+   "height": 312,
+   "crop": [
+    14,
+    42,
+    326,
+    354
+   ]
+  },
+  {
+   "id": "vmunet-ISIC_0014238-explain",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "18304a1ff49d9faeaf9186940f3c796f597293a35f3f2d33e7ccd349a191694d",
+   "sha256": "4036bbb585b90a906ad0e78c1787c65e98b9a2b4ee31e0e5350a7343cb70bc8f",
+   "width": 2160,
+   "height": 396
+  },
+  {
+   "id": "vmunet-ISIC_0014238-panel",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "18304a1ff49d9faeaf9186940f3c796f597293a35f3f2d33e7ccd349a191694d",
+   "sha256": "ec00af8f67cfb629e4c54e469d495289ab5444b402002e7364fd841ed1adb192",
+   "width": 306,
+   "height": 306,
+   "crop": [
+    379,
+    45,
+    685,
+    351
+   ]
+  },
+  {
+   "id": "vmunet-ISIC_0014238-legend",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "18304a1ff49d9faeaf9186940f3c796f597293a35f3f2d33e7ccd349a191694d",
+   "sha256": "b6049e414d9ba1210167a6f17d80e7329de16f476724e7a7e6f0f21f15f9a2a6",
+   "width": 306,
+   "height": 45,
+   "crop": [
+    379,
+    0,
+    685,
+    45
+   ]
+  },
+  {
+   "id": "input-ISIC_0014238",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "18304a1ff49d9faeaf9186940f3c796f597293a35f3f2d33e7ccd349a191694d",
+   "sha256": "377d46064bd29a8e0e2531cee73a6ae269d4dc4ef2bdfa1201eccfc29691e55c",
+   "width": 306,
+   "height": 306,
+   "crop": [
+    14,
+    45,
+    320,
+    351
+   ]
+  },
+  {
+   "id": "vmunet-ISIC_0014347-explain",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "b551c70cbb7fbcb83bd1c7f2bd5aad72a7f14edd44edc1ea08f374b256f24e24",
+   "sha256": "0b2066ddb1be66046248aa8fd26b3c9e0e2ccd4ae4d158008b39c76877fba1d3",
+   "width": 2160,
+   "height": 396
+  },
+  {
+   "id": "vmunet-ISIC_0014347-panel",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "b551c70cbb7fbcb83bd1c7f2bd5aad72a7f14edd44edc1ea08f374b256f24e24",
+   "sha256": "e8287f913dbd7d91cf3b1370ee2eef8af610e68faa6dff068a188e24f29b92d3",
+   "width": 306,
+   "height": 306,
+   "crop": [
+    379,
+    45,
+    685,
+    351
+   ]
+  },
+  {
+   "id": "vmunet-ISIC_0014347-legend",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "b551c70cbb7fbcb83bd1c7f2bd5aad72a7f14edd44edc1ea08f374b256f24e24",
+   "sha256": "b6049e414d9ba1210167a6f17d80e7329de16f476724e7a7e6f0f21f15f9a2a6",
+   "width": 306,
+   "height": 45,
+   "crop": [
+    379,
+    0,
+    685,
+    45
+   ]
+  },
+  {
+   "id": "input-ISIC_0014347",
+   "source": "vmunet_isic18_fair_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "b551c70cbb7fbcb83bd1c7f2bd5aad72a7f14edd44edc1ea08f374b256f24e24",
+   "sha256": "23ac4333b7ea07a9a4ba9c962dc0b0277c07a057d303d7b49b4182e2a3a0e17e",
+   "width": 306,
+   "height": 306,
+   "crop": [
+    14,
+    45,
+    320,
+    351
+   ]
+  },
+  {
+   "id": "vit-ISIC_0013828-explain",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "8b83e8adff55fb2e7219ecd461506b907aede09cc883834edb2fc6ef563deacd",
+   "sha256": "6cb181d3ab3ac1ad3b0ae50ee79d6f02027bfdbdf0edf4e191fbd3180b73f60e",
+   "width": 1080,
+   "height": 360
+  },
+  {
+   "id": "vit-ISIC_0013828-panel",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "8b83e8adff55fb2e7219ecd461506b907aede09cc883834edb2fc6ef563deacd",
+   "sha256": "47ba9525d076c98e93081d9adf7592e760c5294915cd3099b2ea79d1dade0b7a",
+   "width": 329,
+   "height": 328,
+   "crop": [
+    20,
+    18,
+    349,
+    346
+   ]
+  },
+  {
+   "id": "vit-ISIC_0013828-legend",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0013828.png",
+   "sourceSha256": "8b83e8adff55fb2e7219ecd461506b907aede09cc883834edb2fc6ef563deacd",
+   "sha256": "8e7f182a66d3fdb96a883f9365ca3220d99e795b5de4977803c3168989e38f2f",
+   "width": 329,
+   "height": 18,
+   "crop": [
+    20,
+    0,
+    349,
+    18
+   ]
+  },
+  {
+   "id": "vit-ISIC_0014238-explain",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "082767378276e549eb823ea135c3fc60665f6184107485ed91d2e714a454ba0b",
+   "sha256": "e1ccffa522814154d4853af777fc3c61ad202b44a37393e4d4bd0f7c7d85d4b4",
+   "width": 1080,
+   "height": 360
+  },
+  {
+   "id": "vit-ISIC_0014238-panel",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "082767378276e549eb823ea135c3fc60665f6184107485ed91d2e714a454ba0b",
+   "sha256": "b8d6c6ba80b7499d0a04fc17704482b1a24f511286495ce2cfcbf766e44f45fe",
+   "width": 329,
+   "height": 328,
+   "crop": [
+    20,
+    18,
+    349,
+    346
+   ]
+  },
+  {
+   "id": "vit-ISIC_0014238-legend",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0014238.png",
+   "sourceSha256": "082767378276e549eb823ea135c3fc60665f6184107485ed91d2e714a454ba0b",
+   "sha256": "8e7f182a66d3fdb96a883f9365ca3220d99e795b5de4977803c3168989e38f2f",
+   "width": 329,
+   "height": 18,
+   "crop": [
+    20,
+    0,
+    349,
+    18
+   ]
+  },
+  {
+   "id": "vit-ISIC_0014347-explain",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "0f68e78e270dee974d6af19bd3c0ed5168b2a121e28e45549f409ce15570c342",
+   "sha256": "2013c02a7c1aa5e036291487d651f6cc7416e250aecef7c20f385f893e0e091e",
+   "width": 1080,
+   "height": 360
+  },
+  {
+   "id": "vit-ISIC_0014347-panel",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "0f68e78e270dee974d6af19bd3c0ed5168b2a121e28e45549f409ce15570c342",
+   "sha256": "fafcc068833fd766d473c094b569405899ad83e0abe9987839de6dff276ccc4c",
+   "width": 329,
+   "height": 328,
+   "crop": [
+    20,
+    18,
+    349,
+    346
+   ]
+  },
+  {
+   "id": "vit-ISIC_0014347-legend",
+   "source": "vit_isic18_results.zip:xai/explain_ISIC_0014347.png",
+   "sourceSha256": "0f68e78e270dee974d6af19bd3c0ed5168b2a121e28e45549f409ce15570c342",
+   "sha256": "8e7f182a66d3fdb96a883f9365ca3220d99e795b5de4977803c3168989e38f2f",
+   "width": 329,
+   "height": 18,
+   "crop": [
+    20,
+    0,
+    349,
+    18
+   ]
+  },
+  {
+   "id": "vmunet-deletion-curves",
+   "source": "vmunet_isic18_fair_results.zip:xai/deletion_curves.png",
+   "sourceSha256": "158fcc39ccae487f2dab279c70805733265d6f2e645241c65a676687ea118e34",
+   "sha256": "e54bc20b0bbe41f6d0554e625b809f888211e012763b42974a40ad354fec9ad6",
+   "width": 660,
+   "height": 440
+  },
+  {
+   "id": "vit-internal-maps",
+   "source": "vit_isic18_results.zip:xai/internal_maps.png",
+   "sourceSha256": "f826d4525ca6c1b913df7f5bd2b171ca7c61ad5d0e72dba4d996648fa371794f",
+   "sha256": "4fbaf158bebddc8c35cc4d3d645a10f3f2556e0c3f4d0efc163e1d44eae51afe",
+   "width": 1300,
+   "height": 1080
+  },
+  {
+   "id": "vmunet-qualitative",
+   "source": "vmunet_isic18_fair_results.zip:figures/qualitative_test.png",
+   "sourceSha256": "2f6125e621047b0c2f6fb7c580f64b81a349abb60d5a388d36115f4f4927e737",
+   "sha256": "3bb7db4a50d0cc8d9f9048ee3ec64ebb71e8d7e78242ffa391e882c83efc1b48",
+   "width": 810,
+   "height": 2430
+  },
+  {
+   "id": "vit-qualitative",
+   "source": "vit_isic18_results.zip:figures/qualitative_test.png",
+   "sourceSha256": "823802b5110b8ce2748290a022c87b8438adbfe19a5af951b3f6417b1b59c0cf",
+   "sha256": "0f9ec0dc887b7984d2f72f84869ad600da07ce6f8dd3e6a7604e1497c49b0edd",
+   "width": 810,
+   "height": 2430
+  },
+  {
+   "id": "augmentation-samples",
+   "source": "vmunet_isic18_fair_results.zip:figures/samples.png",
+   "sourceSha256": "311b4e0cede40462b9cb3f2d919574cd97d4e4df317993edfdd3b5972ee2287b",
+   "sha256": "cad1c81364bb7e85badf9e01d277f4e70d326f03424e6ed0ea364d42e1973d12",
+   "width": 1260,
+   "height": 630
+  }
+ ],
+ "imageLicense": {
+  "dataset": "ISIC 2018 Challenge, Task 1",
+  "license": "Listed as CC-0 for Task 1 on https://challenge.isic-archive.com/data/ (checked 2026-12-17); the same page asks that the aggregate 'ISIC 2018: Training' data be cited (CC-BY-NC wording). The exhibit credits both and is non-commercial.",
+  "attribution": [
+   "Codella N. et al., Skin Lesion Analysis Toward Melanoma Detection 2018: A Challenge Hosted by the International Skin Imaging Collaboration (ISIC), arXiv:1902.03368",
+   "Tschandl P., Rosendahl C., Kittler H., The HAM10000 dataset, Sci. Data 5, 180161 (2018), doi:10.1038/sdata.2018.161"
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+
+> mamba-vs-vit@1.0.0 lint
+> eslint .
+
+
+> mamba-vs-vit@1.0.0 typecheck
+> tsc --noEmit
+
+
+> mamba-vs-vit@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/dl_app
+
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  02:20:42
+   Duration  441ms (import 55%, transform 30%, tests 13%, worker 2%)
+
+
+> mamba-vs-vit@1.0.0 test:py
+> node scripts/run-python.mjs -m unittest discover -s importer/tests -t . -v
+
+test_history_and_best_epoch (importer.tests.test_lib.MetricTests.test_history_and_best_epoch) ... ok
+test_pooled_differs_from_mean_of_images (importer.tests.test_lib.MetricTests.test_pooled_differs_from_mean_of_images) ... ok
+test_pooled_metrics (importer.tests.test_lib.MetricTests.test_pooled_metrics) ... ok
+test_join_by_id_not_position (importer.tests.test_lib.PairedTests.test_join_by_id_not_position) ... ok
+test_mismatched_ids_fail (importer.tests.test_lib.PairedTests.test_mismatched_ids_fail) ... ok
+test_detects_square_panels_and_skips_colorbar (importer.tests.test_lib.PanelTests.test_detects_square_panels_and_skips_colorbar) ... ok
+test_epochs_and_params (importer.tests.test_lib.RegressionTests.test_epochs_and_params) ... ok
+test_metrics (importer.tests.test_lib.RegressionTests.test_metrics) ... ok
+test_paired (importer.tests.test_lib.RegressionTests.test_paired) ... ok
+test_other_checkpoint_rejected (importer.tests.test_lib.RunMixingTests.test_other_checkpoint_rejected) ... ok
+test_other_model_row_rejected (importer.tests.test_lib.RunMixingTests.test_other_model_row_rejected) ... ok
+test_own_row_accepted (importer.tests.test_lib.RunMixingTests.test_own_row_accepted) ... ok
+test_different_splits_fail (importer.tests.test_lib.SplitTests.test_different_splits_fail) ... ok
+test_duplicate_ids_fail (importer.tests.test_lib.SplitTests.test_duplicate_ids_fail) ... ok
+test_equal_splits_pass (importer.tests.test_lib.SplitTests.test_equal_splits_pass) ... ok
+test_extra_per_image_id_fails (importer.tests.test_lib.SplitTests.test_extra_per_image_id_fails) ... ok
+test_malformed_ids_fail (importer.tests.test_lib.SplitTests.test_malformed_ids_fail) ... ok
+test_missing_per_image_id_fails (importer.tests.test_lib.SplitTests.test_missing_per_image_id_fails) ... ok
+test_fraction_column_rejected (importer.tests.test_lib.UnitTests.test_fraction_column_rejected) ... ok
+test_percent_range (importer.tests.test_lib.UnitTests.test_percent_range) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.213s
+
+OK
+
+> mamba-vs-vit@1.0.0 build
+> next build
+
+▲ Next.js 16.5.2 (Turbopack)
+✓ Running next.config.ts took 34ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.5s
+  Running TypeScript ...
+  Finished TypeScript in 3.7s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 485ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /icon.svg
+
+
+○  (Static)  prerendered as static content
+

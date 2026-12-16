@@ -1,0 +1,5 @@
+# Pinned, offline-installable dependencies for importer/import_data.py
+# Tested with CPython 3.15.2 on Windows 11.
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0

@@ -1,0 +1,36 @@
+# dependencies / build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local caches and envs (kept on D: by design)
+.cache/
+.venv/
+__pycache__/
+*.pyc
+
+# private / raw inputs: archives, notebooks, papers, checkpoints, extracted data
+inputs/
+*.pth
+*.pt
+*.ckpt
+*.zip
+*.ipynb
+
+# test output
+test-results/
+playwright-report/
+
+# secrets
+.env*
+!.env.example
+.vercel
+
+# large local verification artefacts
+reports/screenshots/
+reports/print-summary.pdf
+
+# local tool config
+.claude/

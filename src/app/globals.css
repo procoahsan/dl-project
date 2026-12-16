@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f6f4ee;
+  --color-paper: #fbfaf6;
+  --color-ink: #15181c;
+  --color-muted: #555a61;
+  --color-rule: #d8d3c7;
+  --color-faint: #ebe7dc;
+  --color-mamba: #0e5e5a;
+  --color-mamba-ink: #0b4f4b;
+  --color-mamba-soft: #d7e8e5;
+  --color-vit: #c0531a;
+  --color-vit-ink: #9a3f0d;
+  --color-vit-soft: #f6e0d2;
+  --color-stage: #0f1518;
+  --color-stage-line: #2a3539;
+  --color-stage-text: #e6ebe9;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--color-mamba-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine chart rules */
+.axis line,
+.axis path {
+  stroke: var(--color-rule);
+  shape-rendering: crispEdges;
+}
+.axis text {
+  fill: var(--color-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Presentation mode: same components, one chapter at a time. */
+html[data-present] {
+  scroll-behavior: auto;
+}
+html[data-present] [data-chapter]:not([data-active]) {
+  display: none;
+}
+html[data-present] .hide-in-present {
+  display: none;
+}
+html[data-present] [data-chapter][data-active] {
+  min-height: calc(100vh - 3.5rem);
+  padding-bottom: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html {
+    background: white;
+  }
+  .no-print,
+  nav,
+  .present-bar {
+    display: none !important;
+  }
+  [data-chapter] {
+    display: block !important;
+    break-inside: auto;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .stage {
+    background: white !important;
+    color: black !important;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
