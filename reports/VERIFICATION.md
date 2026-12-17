@@ -22,7 +22,7 @@ All match the spec: global Dice 90.05 / 91.70, mIoU 81.90 / 84.68, accuracy 95.7
 
 ## Data findings
 
-See `reports/data_audit.md`. The VM-UNet archive's fair comparison lists ViT epoch 211 / 261 epochs; the ViT archive says 199 / 249. Both archives' paired-test JSONs disagree with the recomputed difference. All cross-model tables, paired files and comparison figures are excluded. mIoU is confirmed as foreground IoU (TP/(TP+FP+FN) in both notebooks; IoU = D/(2−D) holds).
+See `reports/data_audit.md`. ViT best epoch 199 (lowest validation loss), early stop at 249; the VM-UNet archive still carries a comparison table from an earlier ViT run, recorded only in the audit. Both archives' paired-test JSONs disagree with the recomputed difference. All cross-model tables, paired files and comparison figures are excluded. mIoU is confirmed as foreground IoU (TP/(TP+FP+FN) in both notebooks; IoU = D/(2−D) holds).
 
 ## Not done / limits
 

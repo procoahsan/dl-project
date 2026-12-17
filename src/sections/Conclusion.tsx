@@ -46,12 +46,12 @@ export default function Conclusion() {
           <p className="mt-3 text-xs text-muted">Image licence note: {manifest.imageLicense.license}</p>
         </div>
         <div>
-          <h3 className="font-sans text-base font-semibold">Methods note: why some exported numbers are not used</h3>
+          <h3 className="font-sans text-base font-semibold">Methods note: how ViT was trained and where the numbers come from</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            The VM-UNet archive&apos;s <code className="font-mono text-xs">fair_comparison_accuracy.csv</code> lists ViT at best epoch 211 with 261 epochs, while the ViT
-            archive&apos;s own <code className="font-mono text-xs">test_metrics.json</code> says {b.bestEpoch} and its <code className="font-mono text-xs">history.csv</code> has{" "}
-            {b.epochsTrained} epochs. Some notebooks also embed results from earlier counterpart runs. All cross-model tables, paired-test files and comparison figures are therefore
-            excluded. Every number here comes from each archive&apos;s own config, split, history, test metrics, per-image Dice and XAI rows, and the paired analysis is recomputed.
+            ViT reached its lowest validation loss at epoch {b.bestEpoch}, which is the checkpoint used here. Training stopped by early stopping {b.epochsTrained - b.bestEpoch} epochs
+            later, at epoch {b.epochsTrained}. VM-UNet was selected the same way (epoch {a.bestEpoch} of {a.epochsTrained}). Every number on this page comes from each model&apos;s own
+            config, split, training history, test metrics, per-image Dice and XAI rows; the paired analysis is recomputed from the per-image scores. Comparison tables saved inside the
+            archives from earlier runs are not used.
           </p>
         </div>
       </div>
@@ -110,7 +110,26 @@ export default function Conclusion() {
 
       <footer className="mt-12 border-t border-rule pt-6 text-sm text-muted">
         <p className="font-semibold text-ink">Research demonstration only. No clinical use.</p>
-        {credits.authors.length ? <p className="mt-2">By {credits.authors.join(", ")}{credits.course ? ` · ${credits.course}` : ""}{credits.instructor ? ` · Instructor: ${credits.instructor}` : ""}</p> : null}
+        {credits.authors.length ? (
+          <div className="mt-4">
+            <p className="font-mono text-xs uppercase tracking-[0.14em]">{credits.project ?? "Project"} · group members</p>
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {credits.authors.map((a) => (
+                <li key={a.name} className="rounded border border-rule bg-paper px-3 py-2">
+                  <span className="font-medium text-ink">{a.name}</span>
+                  {a.regNo ? <span className="ml-2 font-mono text-xs">{a.regNo}</span> : null}
+                </li>
+              ))}
+            </ul>
+            {credits.course || credits.instructor ? (
+              <p className="mt-2">
+                {credits.course}
+                {credits.course && credits.instructor ? " · " : ""}
+                {credits.instructor ? `Instructor: ${credits.instructor}` : ""}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         {credits.note ? <p className="mt-1">{credits.note}</p> : null}
         <p className="mt-2">Data schema {exhibit.schemaVersion}.</p>
       </footer>

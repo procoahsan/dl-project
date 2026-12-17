@@ -4,6 +4,7 @@ import { Img, ModelName, Term } from "@/components/ui";
 import SyncViewer from "@/components/SyncViewer";
 import { CountUp, GrowBar, Reveal, WordReveal } from "@/components/motion";
 import type { ModelKey } from "@/lib/schema";
+import { credits } from "@/config/credits";
 
 export function headline() {
   const { vmunet, vit } = exhibit.runs;
@@ -54,6 +55,18 @@ export default function Finding() {
         <Reveal y={8}>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Mamba vs ViT · Skin lesion segmentation on ISIC 2018</p>
           <p className="mt-5 max-w-3xl text-lg text-muted">Which model traces the lesion more accurately, and how much computation does it take?</p>
+          {credits.authors.length ? (
+            <p className="mt-3 text-sm text-muted">
+              {credits.project ? `${credits.project} by ` : "By "}
+              {credits.authors.map((a, i) => (
+                <span key={a.name}>
+                  {i > 0 ? (i === credits.authors.length - 1 ? " and " : ", ") : ""}
+                  <span className="font-medium text-ink">{a.name}</span>
+                  {a.regNo ? <span className="font-mono text-xs"> ({a.regNo})</span> : null}
+                </span>
+              ))}
+            </p>
+          ) : null}
         </Reveal>
         <WordReveal id="finding-title" text={headline()} className="mt-3 max-w-4xl text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]" />
 

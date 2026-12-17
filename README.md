@@ -92,6 +92,6 @@ Or import the Git repository in the Vercel dashboard: framework preset **Next.js
 
 ## Credits
 
-Edit `src/config/credits.ts` to add authors, course or instructor. It is empty by default because no names were supplied.
+Group members (shown in the opening and the footer) live in `src/config/credits.ts`: Muhammad Ahsan Nadeem (FA26-RAI-019) and Muhammad Arham Amir (FA26-RAI-020). Course and instructor can be added there too.
 
 Papers: Ruan, Li, Xiang — *VM-UNet: Vision Mamba UNet for Medical Image Segmentation*; Hatamizadeh et al. — *UNETR: Transformers for 3D Medical Image Segmentation*, WACV 2022. Data: ISIC 2018 Challenge (Codella et al., arXiv:1902.03368; Tschandl et al., HAM10000, Sci. Data 2018).

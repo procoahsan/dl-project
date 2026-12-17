@@ -33,6 +33,7 @@ test("loads cleanly: no console errors, no failed or external requests, no overf
     expect(box, "element rendered").not.toBeNull();
     if (info.project.name !== "phone-390") expect(box!.y).toBeLessThan(vh);
   }
+  await page.waitForTimeout(1500); // let the intro animation finish before the record shot
   await page.screenshot({ path: `reports/screenshots/${info.project.name}-top.png` });
   // Load every lazy image by scrolling through the page.
   const h = await page.evaluate(() => document.body.scrollHeight);

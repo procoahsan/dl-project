@@ -122,9 +122,10 @@ export default function SiteNav() {
             <button
               type="button"
               onClick={() => setPresent(Math.max(0, CHAPTERS.findIndex((c) => c.id === current)))}
-              className="no-print flex min-h-10 shrink-0 items-center gap-2 rounded border border-ink px-3 text-sm font-medium hover:bg-ink hover:text-canvas"
+              aria-label="Present"
+              className="no-print flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded border border-ink px-2.5 text-sm font-medium hover:bg-ink hover:text-canvas sm:px-3"
             >
-              <MonitorPlay size={16} aria-hidden="true" /> Present
+              <MonitorPlay size={16} aria-hidden="true" /> <span className="hidden sm:inline">Present</span>
             </button>
           ) : (
             <button

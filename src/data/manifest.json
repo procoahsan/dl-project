@@ -72,9 +72,9 @@
  },
  "archiveMembersExcluded": {
   "vmunet": {
-   "fair_comparison_accuracy.csv": "cross-model summary table; embeds ViT epoch 211 / 261 epochs",
+   "fair_comparison_accuracy.csv": "cross-model summary table from an earlier ViT run, not the final one",
    "fair_comparison_efficiency.csv": "cross-model summary table (embeds other run's history)",
-   "fair_paired_test.json": "cross-model comparison computed against an older counterpart run (ViT epoch 211)",
+   "fair_paired_test.json": "cross-model comparison computed against an earlier ViT run, not the final one",
    "figures/fair_vmunet_vs_vit_curves.png": "old comparative figure with embedded counterpart history",
    "figures/training_curves.png": "redrawn from history.csv instead",
    "xai/demo_ISIC_0014347.png": "byte-identical duplicate of xai/explain_ISIC_0014347.png",

@@ -56,9 +56,9 @@ USED = {
 }
 EXCLUDE_REASON = {
     "paired_test.json": "cross-model comparison computed against an older counterpart run",
-    "fair_paired_test.json": "cross-model comparison computed against an older counterpart run (ViT epoch 211)",
+    "fair_paired_test.json": "cross-model comparison computed against an earlier ViT run, not the final one",
     "comparison_accuracy.csv": "cross-model summary table; embeds the earlier test-selected VM-UNet run",
-    "fair_comparison_accuracy.csv": "cross-model summary table; embeds ViT epoch 211 / 261 epochs",
+    "fair_comparison_accuracy.csv": "cross-model summary table from an earlier ViT run, not the final one",
     "comparison_efficiency.csv": "cross-model summary table (timing columns unverified)",
     "fair_comparison_efficiency.csv": "cross-model summary table (embeds other run's history)",
     "comparison_speed.csv": "inference speed and memory not verifiable from these archives; omitted by policy",
