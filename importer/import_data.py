@@ -494,9 +494,9 @@ def main(argv=None) -> int:
              "source": "<archive>:test_metrics.json test.*",
              "calculation": "Pooled confusion matrix over all test pixels at threshold 0.5 (metrics_from_counts in "
                             "both notebooks). mIoU = TP/(TP+FP+FN), i.e. foreground IoU; checked IoU = D/(2-D)."},
-            {"quantity": "Best epoch", "source": "<archive>:test_metrics.json best_epoch",
-             "calculation": "Verified equal to the first argmin of history.csv val_loss."},
-            {"quantity": "Epochs trained", "source": "<archive>:history.csv", "calculation": "Number of rows."},
+            {"quantity": "Final model epoch", "source": "<archive>:test_metrics.json best_epoch",
+             "calculation": "Lowest validation loss; verified equal to the first argmin of history.csv val_loss."},
+            {"quantity": "Early stop epoch", "source": "<archive>:history.csv", "calculation": "Number of rows (last epoch run before early stopping ended training)."},
             {"quantity": "Training duration", "source": "<archive>:history.csv sec",
              "calculation": "Sum of sec / 3600. Hardware: notebooks target 2 x T4 on Kaggle (multi_gpu true); "
                             "the exports do not record the device, so treat as approximate."},

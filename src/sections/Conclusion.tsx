@@ -48,8 +48,9 @@ export default function Conclusion() {
         <div>
           <h3 className="font-sans text-base font-semibold">Methods note: how ViT was trained and where the numbers come from</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            ViT reached its lowest validation loss at epoch {b.bestEpoch}, which is the checkpoint used here. Training stopped by early stopping {b.epochsTrained - b.bestEpoch} epochs
-            later, at epoch {b.epochsTrained}. VM-UNet was selected the same way (epoch {a.bestEpoch} of {a.epochsTrained}). Every number on this page comes from each model&apos;s own
+            <strong className="text-ink">ViT final model: epoch {b.bestEpoch}</strong> (lowest validation loss). Training ran {b.epochsTrained - b.bestEpoch} more epochs without
+            improvement, then early stopping ended it at epoch {b.epochsTrained}. <strong className="text-ink">VM-UNet final model: epoch {a.bestEpoch}</strong>; early stopping
+            ended it at epoch {a.epochsTrained}. Every number on this page comes from each model&apos;s own
             config, split, training history, test metrics, per-image Dice and XAI rows; the paired analysis is recomputed from the per-image scores. Comparison tables saved inside the
             archives from earlier runs are not used.
           </p>

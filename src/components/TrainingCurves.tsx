@@ -48,7 +48,7 @@ function Chart({
   maxEpoch: number;
   cursor: number | null;
   setCursor: (e: number | null) => void;
-  markers: { m: ModelKey; epoch: number; y: number; label: string; hollow?: boolean }[];
+  markers: { m: ModelKey; epoch: number; y?: number; label: string; hollow?: boolean; stop?: boolean; text?: string; row?: number }[];
 }) {
   const x = (e: number) => M.l + ((e - 1) / (maxEpoch - 1)) * (W - M.l - M.r);
   const y = (v: number) => M.t + (1 - (v - yLo) / (yHi - yLo)) * (H - M.t - M.b);
@@ -105,8 +105,31 @@ function Chart({
         ))}
         {markers.map((mk) => (
           <g key={mk.label}>
-            <line x1={x(mk.epoch)} x2={x(mk.epoch)} y1={M.t} y2={H - M.b} stroke={COL[mk.m]} strokeWidth={0.8} strokeDasharray={mk.hollow ? "1 3" : "3 2"} />
-            <circle cx={x(mk.epoch)} cy={y(mk.y)} r={4} fill={mk.hollow ? "var(--color-paper)" : COL[mk.m]} stroke={COL[mk.m]} strokeWidth={1.5} />
+            <title>{mk.label}</title>
+            <line
+              x1={x(mk.epoch)}
+              x2={x(mk.epoch)}
+              y1={M.t}
+              y2={H - M.b}
+              stroke={COL[mk.m]}
+              strokeWidth={mk.stop ? 1 : 0.8}
+              strokeOpacity={mk.stop ? 0.45 : 1}
+              strokeDasharray={mk.hollow || mk.stop ? "1 3" : "3 2"}
+            />
+            {mk.y !== undefined ? <circle cx={x(mk.epoch)} cy={y(mk.y)} r={4} fill={mk.hollow ? "var(--color-paper)" : COL[mk.m]} stroke={COL[mk.m]} strokeWidth={1.5} /> : null}
+            {mk.text ? (
+              <text
+                x={x(mk.epoch) > W * 0.72 ? x(mk.epoch) - 5 : x(mk.epoch) + 5}
+                y={M.t + 11 + (mk.row ?? 0) * 14}
+                textAnchor={x(mk.epoch) > W * 0.72 ? "end" : "start"}
+                fontSize={11.5}
+                fontWeight={mk.stop ? 400 : 600}
+                fill={mk.m === "vmunet" ? "var(--color-mamba-ink)" : "var(--color-vit-ink)"}
+                fillOpacity={mk.stop ? 0.8 : 1}
+              >
+                {mk.text}
+              </text>
+            ) : null}
           </g>
         ))}
         {cursor ? <line x1={x(cursor)} x2={x(cursor)} y1={M.t} y2={H - M.b} stroke="var(--color-ink)" strokeWidth={0.6} /> : null}
@@ -145,7 +168,7 @@ export default function TrainingCurves({ h }: { h: Record<ModelKey, Hist> }) {
       }}
       className="rounded"
     >
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-8">
         <Chart
           title="Loss (BCE + Dice): validation solid, training dashed"
           series={ms.flatMap((m) => [
@@ -158,7 +181,24 @@ export default function TrainingCurves({ h }: { h: Record<ModelKey, Hist> }) {
           maxEpoch={maxEpoch}
           cursor={cursor}
           setCursor={setCursor}
-          markers={ms.map((m) => ({ m, epoch: h[m].best, y: h[m].valLoss[h[m].best - 1]!, label: `${h[m].label} minimum validation loss at epoch ${h[m].best}` }))}
+          markers={ms.flatMap((m, i) => [
+            {
+              m,
+              epoch: h[m].best,
+              y: h[m].valLoss[h[m].best - 1]!,
+              label: `${h[m].label} final model: epoch ${h[m].best}, lowest validation loss`,
+              text: `${h[m].label} final model (epoch ${h[m].best})`,
+              row: i,
+            },
+            {
+              m,
+              epoch: h[m].epoch.length,
+              label: `${h[m].label} early stopping ended training at epoch ${h[m].epoch.length}`,
+              text: `early stop ${h[m].epoch.length}`,
+              stop: true,
+              row: i + 2,
+            },
+          ])}
         />
         <Chart
           title="Validation Dice (pooled pixels)"
@@ -170,7 +210,8 @@ export default function TrainingCurves({ h }: { h: Record<ModelKey, Hist> }) {
           cursor={cursor}
           setCursor={setCursor}
           markers={ms.flatMap((m) => [
-            { m, epoch: h[m].best, y: h[m].valDice[h[m].best - 1]!, label: `${h[m].label} selected epoch ${h[m].best}` },
+            { m, epoch: h[m].best, y: h[m].valDice[h[m].best - 1]!, label: `${h[m].label} final model: epoch ${h[m].best}` },
+            { m, epoch: h[m].epoch.length, label: `${h[m].label} early stop at epoch ${h[m].epoch.length}`, stop: true },
             { m, epoch: peak[m], y: h[m].valDice[peak[m] - 1]!, label: `${h[m].label} peak validation Dice at epoch ${peak[m]}`, hollow: true },
           ])}
         />
@@ -182,18 +223,18 @@ export default function TrainingCurves({ h }: { h: Record<ModelKey, Hist> }) {
             <div>{read("vit", cursor)}</div>
           </>
         ) : (
-          <div>Hover, drag or use arrow keys to read exact values. Filled dot = selected epoch (minimum validation loss); hollow dot = peak validation Dice.</div>
+          <div>Hover, drag or use arrow keys to read exact values. Filled dot = final model (lowest validation loss); faint dotted line = where early stopping ended training; hollow dot = peak validation Dice.</div>
         )}
       </div>
-      <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         {ms.map((m) => (
-          <div key={m} className="tnum">
+          <div key={m} className="tnum rounded-md border border-rule bg-paper p-4">
             <dt className="font-medium" style={{ color: m === "vmunet" ? "var(--color-mamba-ink)" : "var(--color-vit-ink)" }}>
               {m === "vmunet" ? "●" : "■"} {h[m].label}
             </dt>
             <dd className="text-muted">
-              selected epoch {h[m].best} (val Dice {h[m].valDice[h[m].best - 1]!.toFixed(2)}%), peak val Dice {h[m].valDice[peak[m] - 1]!.toFixed(2)}% at epoch {peak[m]},
-              stopped after {h[m].epoch.length} epochs
+              <span className="font-semibold text-ink">Final model: epoch {h[m].best}</span> (lowest validation loss; val Dice {h[m].valDice[h[m].best - 1]!.toFixed(2)}%).
+              Training ran {h[m].epoch.length - h[m].best} more epochs without improvement, then early stopping ended it at epoch {h[m].epoch.length}. Peak val Dice {h[m].valDice[peak[m] - 1]!.toFixed(2)}% at epoch {peak[m]}.
             </dd>
           </div>
         ))}

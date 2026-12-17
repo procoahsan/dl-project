@@ -35,7 +35,7 @@ export default function Protocol() {
     ["Pre-processing", "per-image min-max to 0–255", "same, then x/127.5 − 1 inside the model"],
     ["Decoder", "VSS blocks, additive skips", "conv residual blocks, concatenated skips + raw image"],
     ["Parameters", `${a.paramsM.toFixed(2)} M`, `${b.paramsM.toFixed(2)} M`],
-    ["Epochs (selected / run)", `${a.bestEpoch} / ${a.epochsTrained}`, `${b.bestEpoch} / ${b.epochsTrained}`],
+    ["Final model epoch (early stop at)", `${a.bestEpoch} (${a.epochsTrained})`, `${b.bestEpoch} (${b.epochsTrained})`],
     ["Training time (sum of sec)", `${a.trainHours.toFixed(2)} h (${a.secPerEpochMean.toFixed(1)} s/epoch)`, `${b.trainHours.toFixed(2)} h (${b.secPerEpochMean.toFixed(1)} s/epoch)`],
   ];
   return (
@@ -117,7 +117,7 @@ export default function Protocol() {
         />
       </div>
       <Note className="mt-6">
-        Why the selected epoch is not the Dice peak: the loss also rewards confident probabilities (BCE) and averages soft Dice per image, while validation Dice counts pooled
+        Why the final model is not the Dice peak: the loss also rewards confident probabilities (BCE) and averages soft Dice per image, while validation Dice counts pooled
         pixels after the 0.5 threshold. A model can keep sharpening its outlines (Dice rises) while becoming over-confident on a few mistakes (loss rises). The rule fixed in
         advance was minimum validation loss, and both runs follow it. Neither run used the test set to choose an epoch.
       </Note>

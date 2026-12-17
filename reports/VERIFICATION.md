@@ -39,3 +39,7 @@ Added scroll-triggered reveals, a word-by-word headline, count-up scores, growin
 ## Update 2026-12-17: dark mode, legend fix
 
 The ViT legend strip came from a figure whose title was already clipped at the top in the original export, so both legend images were replaced with a plain colour key (green = dermatologist, red = model). Added a dark theme that follows the system setting, with a remembered toggle in the nav; print always uses the light palette. Re-run: lint, typecheck, Vitest 20/20, build, Playwright 36/36 (new dark-mode test at all four viewports).
+
+## Update 2026-12-17: clearer epoch wording
+
+Epochs now lead with the final model everywhere: "Final model epoch (early stop at)" rows, per-model notes ("Final model: epoch N … early stopping ended it at epoch M"), labelled final-model and early-stop markers on the training curves (now stacked full width so labels are legible). All values read from data. Re-run: lint, typecheck, Vitest 20/20, Python 20/20, build, Playwright 36/36.

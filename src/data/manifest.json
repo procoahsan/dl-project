@@ -172,14 +172,14 @@
    "calculation": "Pooled confusion matrix over all test pixels at threshold 0.5 (metrics_from_counts in both notebooks). mIoU = TP/(TP+FP+FN), i.e. foreground IoU; checked IoU = D/(2-D)."
   },
   {
-   "quantity": "Best epoch",
+   "quantity": "Final model epoch",
    "source": "<archive>:test_metrics.json best_epoch",
-   "calculation": "Verified equal to the first argmin of history.csv val_loss."
+   "calculation": "Lowest validation loss; verified equal to the first argmin of history.csv val_loss."
   },
   {
-   "quantity": "Epochs trained",
+   "quantity": "Early stop epoch",
    "source": "<archive>:history.csv",
-   "calculation": "Number of rows."
+   "calculation": "Number of rows (last epoch run before early stopping ended training)."
   },
   {
    "quantity": "Training duration",

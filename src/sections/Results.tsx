@@ -48,7 +48,7 @@ export default function Results() {
   const table: [string, string, string, string][] = [
     ...rows.map((r) => [r.name, r.vmunet.toFixed(2), r.vit.toFixed(2), "%"] as [string, string, string, string]),
     ["Images with higher Dice", String(p.vmunetBetter), String(p.vitBetter), `of ${p.n}, ${p.ties} ties`],
-    ["Best epoch / trained", `${a.bestEpoch} / ${a.epochsTrained}`, `${b.bestEpoch} / ${b.epochsTrained}`, "epochs"],
+    ["Final model epoch (early stop at)", `${a.bestEpoch} (${a.epochsTrained})`, `${b.bestEpoch} (${b.epochsTrained})`, "epoch"],
     ["Parameters", a.paramsM.toFixed(2), b.paramsM.toFixed(2), "million"],
     ["Reported FLOPs at 256 px", a.flopsG.toFixed(2), b.flopsG.toFixed(2), "billion, notebook constants"],
   ];
